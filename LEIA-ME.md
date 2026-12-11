@@ -39,3 +39,11 @@ Se mudar o código do script depois: **Implantar → Gerenciar implantações �
 
 ## Antes de começar a usar no dia a dia
 No computador onde você usa o sistema hoje, faça **Configurações → Exportar backup** e guarde o arquivo. Depois de ligar o script, os dados desse computador vão para o Drive na primeira vez.
+
+## Atalhos no celular (ícones TABBOR)
+
+- Site institucional (`index.html`): ícone azul-marinho com o símbolo colorido, nome "Tabbor".
+- Sistema (`apresentacao.html`): ícone turquesa com o símbolo branco, nome "Tabbor Sistema".
+- Para trocar o ícone, apague o atalho antigo da Tela de Início e adicione de novo (o iPhone guarda o ícone antigo).
+- iPhone: abra a página → Compartilhar → Adicionar à Tela de Início. Android (Chrome): menu ⋮ → Instalar aplicativo.
+- O atalho abre em tela cheia e tem armazenamento próprio: na primeira vez, cole de novo o firebaseConfig em Configurações e toque em "Entrar com Google". Os dados voltam do Firebase.
