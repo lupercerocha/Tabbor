@@ -1271,7 +1271,9 @@ W.__moverEtapa=function(id,st){const e=W.__emp(id);if(!e)return;const nm=H(W.__n
 /* ---------- Firebase (Firestore): banco de dados com login Google ---------- */
 {const VER='10.12.2',CDN='https://www.gstatic.com/firebasejs/'+VER+'/',LS='tabbor_firebase',LK='tabbor_firebase_link';
  const LOCAL=['logoTB','logoTBdark','timbImg'];let F=null,pushT=null,renT=null,last={meta:'',empresas:{},parceiros:{}},primeira={empresas:true,parceiros:true};
- const cfgFB=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}};W.__fbCfg=cfgFB;
+ const DEF={"apiKey":"AIzaSyD_CXVryMcu-ltHI3SWWQnJ6O2MmLuyiI0","authDomain":"tabbor-8db2c.firebaseapp.com","projectId":"tabbor-8db2c","storageBucket":"tabbor-8db2c.firebasestorage.app","messagingSenderId":"69332672595","appId":"1:69332672595:web:da6fa750172a1b846266a6"},WEB=/^https?:$/.test(location.protocol);
+ const cfgFB=()=>{try{const c=JSON.parse(localStorage.getItem(LS)||'null');return c||(WEB?DEF:null)}catch(e){return WEB?DEF:null}};W.__fbCfg=cfgFB;
+ const gate=(on,msg)=>{if(!WEB)return;let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';g.style.cssText='position:fixed;inset:0;z-index:1000;background:radial-gradient(1200px 600px at 85% -10%,#173250,#0D1B2A 60%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:Inter,system-ui,sans-serif';g.innerHTML='<div id="gLg" style="font:800 34px Poppins,Inter,sans-serif;letter-spacing:1px">TABBOR</div><div style="opacity:.8;max-width:320px;line-height:1.5">Acesso restrito. Entre com sua conta Google para abrir o sistema.</div><button id="gBt" style="background:#00C5C8;color:#0D1B2A;border:0;border-radius:12px;font:700 16px Inter,sans-serif;padding:14px 26px;min-height:48px;cursor:pointer">Entrar com Google</button><div id="gMs" style="font-size:13px;color:#ffb4b0;min-height:18px;max-width:320px"></div>';document.body.appendChild(g);g.querySelector('#gBt').onclick=()=>W.__fbEntrar();setTimeout(()=>{const im=document.querySelector('#hdrBrands img');if(im&&im.src){const x=document.createElement('img');x.src=im.src;x.style.cssText='width:170px;max-width:60%';const l=g.querySelector('#gLg');l.replaceWith(x)}},400)}g.style.display=on?'flex':'none';if(msg!==undefined)g.querySelector('#gMs').textContent=msg};
  W.__fbParse=t=>{const m=String(t).match(/\{[\s\S]*\}/);if(!m)throw new Error('Cole o bloco firebaseConfig copiado do console do Firebase.');
   const js=m[0].replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,\s*}/,'}');const o=JSON.parse(js);if(!o.apiKey||!o.projectId)throw new Error('Faltam apiKey ou projectId.');return o};
  const pill=(t,c,clk)=>{let el=document.getElementById('fbPill');if(!el){el=document.createElement('div');el.id='fbPill';el.style.cssText='position:fixed;left:12px;bottom:12px;z-index:90;font:600 12px Inter,sans-serif;padding:6px 11px;border-radius:20px;background:#fff;border:1px solid #dfe6ec;box-shadow:0 4px 14px rgba(13,27,42,.1);display:flex;gap:6px;align-items:center';document.body.appendChild(el)}
@@ -1312,12 +1314,12 @@ W.__moverEtapa=function(id,st){const e=W.__emp(id);if(!e)return;const nm=H(W.__n
   comeca(true)};
  W.__fbEntrar=async()=>{try{const f=await carrega();if(!f)return W.__toast('Cole primeiro a configuração do Firebase.');const p=new f.U.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
    try{await f.U.signInWithPopup(f.auth,p)}catch(e){if(/popup/.test(e.code||''))await f.U.signInWithRedirect(f.auth,p);else throw e}}
-  catch(e){W.__toast('Não foi possível entrar: '+(e.code||e.message),8000)}};
+  catch(e){W.__toast('Não foi possível entrar: '+(e.code||e.message),8000);const m=document.getElementById('gMs');if(m)m.textContent='Não foi possível entrar: '+(e.code||e.message)}};
  W.__fbSair=async()=>{if(F){await F.U.signOut(F.auth);F.ready=false;pill('Firebase: desconectado · entrar','#8a99a8',W.__fbEntrar)}};
  W.__fbStatus=()=>F&&F.user?{email:F.user.email,ready:F.ready,proj:F.proj}:null;
- (async()=>{if(window.__TBR_SYNC||!cfgFB())return;try{const f=await carrega();pill('Firebase: entrando…','#e8a33a');
-   f.U.onAuthStateChanged(f.auth,u=>{f.user=u;if(u){if(!f.ready)inicia()}else{f.ready=false;pill('Firebase: clique para entrar com Google','#e8a33a',W.__fbEntrar)}if(W.__rCfg&&document.getElementById('fbBox'))W.__rCfg()})}
-  catch(e){pill('Firebase indisponível: usando dados deste aparelho','#d93025')}})();
+ (async()=>{if(window.__TBR_SYNC||!cfgFB())return;gate(true);try{const f=await carrega();pill('Firebase: entrando…','#e8a33a');
+   f.U.onAuthStateChanged(f.auth,u=>{f.user=u;gate(!u,'');if(u){if(!f.ready)inicia()}else{f.ready=false;pill('Firebase: clique para entrar com Google','#e8a33a',W.__fbEntrar)}if(W.__rCfg&&document.getElementById('fbBox'))W.__rCfg()})}
+  catch(e){gate(true,'Sem conexão com o login. Verifique a internet e recarregue a página.');pill('Firebase indisponível','#d93025')}})();
 }
 W.__extPct=p=>{const n=Number(p);return Number.isInteger(n)?W.__extenso(n).replace(/ reais$/,'')+' por cento':String(n).replace('.',',')+' por cento'};
 
