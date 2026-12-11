@@ -1291,6 +1291,7 @@ W.__moverEtapa=function(id,st){const e=W.__emp(id);if(!e)return;const nm=H(W.__n
   const mj=JSON.stringify(metaOf(S));if(mj!==last.meta)ops.push(['set',ref('meta'),{j:mj,em,por},()=>last.meta=mj]);
   for(const k of ['empresas','parceiros']){const vis=new Set();for(const o of S[k]||[]){if(!o||!o.id)continue;vis.add(o.id);const j=JSON.stringify(o);if(j.length>950000){pill('Um cadastro ficou grande demais para o Firebase: '+(o.fantasia||o.nome||o.id),'#d93025');continue}if(last[k][o.id]!==j)ops.push(['set',ref(k,o.id),{j,em,por},()=>last[k][o.id]=j])}
    for(const id of Object.keys(last[k]))if(!vis.has(id))ops.push(['del',ref(k,id),null,()=>delete last[k][id]])}
+  {const pj=JSON.stringify(((S.cfg&&S.cfg.clientes)||[]).map(c=>[c.ramo,1+(+c.outras||0)]));if(pj!==last.pub){try{await F.D.setDoc(F.D.doc(F.db,'publico','clientes'),{j:pj,em});last.pub=pj}catch(e){}}}
   if(!ops.length){pill('Salvo no Firebase','#2faa6e');return}
   pill('Salvando no Firebase…','#e8a33a');
   try{for(let i=0;i<ops.length;i+=400){const b=F.D.writeBatch(F.db);ops.slice(i,i+400).forEach(([t,r,d])=>t==='set'?b.set(r,d):b.delete(r));await b.commit()}ops.forEach(o=>o[3]());pill('Salvo no Firebase','#2faa6e')}
