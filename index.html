@@ -181,6 +181,14 @@ iframe.pv{width:100%;height:68vh;border:1px solid var(--ln);border-radius:10px;b
 .fline2{display:grid;grid-template-columns:200px 1fr;gap:8px;margin-bottom:8px}
 .num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tot td{font-weight:700;background:#eef4f7;border-top:2px solid #cdd7e0}
+@media(max-width:700px){
+.tbl.keep{display:table;min-width:520px;background:#fff;border:1px solid var(--ln)}
+.tbl.keep tbody{display:table-row-group}.tbl.keep thead{display:table-header-group}.tbl.keep tfoot{display:table-footer-group}
+.tbl.keep tr{display:table-row;border:0;border-radius:0;margin:0;padding:0;background:transparent}
+.tbl.keep td,.tbl.keep th{display:table-cell;padding:8px 10px;font-size:13px;border-bottom:1px solid var(--ln)!important}
+.tbl.keep td:empty{display:table-cell}
+.fline,.fline.r{grid-template-columns:1fr 1fr}.fline>:first-child,.fline>.ms{grid-column:1/-1}.fline .ib{width:100%}
+.fline2{grid-template-columns:1fr}}
 </style>
 <style>
 /* ===== Deck ===== */
@@ -309,8 +317,8 @@ iframe.pv{width:100%;height:68vh;border:1px solid var(--ln);border-radius:10px;b
       <select id="lbA"></select><select id="lbU"></select><button class="btn p ib" id="lbGo" title="Consultar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="btn ib" id="lbPr" title="Imprimir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/></svg></button><button class="btn" id="lbClr" style="height:42px">Limpar</button></div>
       <p class="small muted" style="margin:8px 0 0">Lista das empresas que declararam a Lei do Bem ao MCTI (2014 a 2024). CNAE, ramo, cidade e benefício vêm do painel da Receita e só existem para quem declarou benefícios a ela. Clique numa empresa para abrir a ficha completa.</p></div>
     <p class="small muted" id="lbRes" style="margin:8px 0"></p>
-    <div style="overflow:auto"><table class="tbl" id="tLb"></table></div>
-    <div class="card" id="lbRegCard" style="margin-top:14px"><h3>Por região (Brasil, todas as empresas)</h3><div style="overflow:auto"><table class="tbl" id="tLbR"></table></div></div>
+    <div style="overflow:auto"><table class="tbl keep" id="tLb"></table></div>
+    <div class="card" id="lbRegCard" style="margin-top:14px"><h3>Por região (Brasil, todas as empresas)</h3><div style="overflow:auto"><table class="tbl keep" id="tLbR"></table></div></div>
     <p class="small muted" style="margin-top:10px">Fonte: relação das empresas participantes e distribuição geral, MCTI (anos-base 2014 a 2024). A lista mostra quem declarou, sem valores por empresa. Valores em R$ milhões; a renúncia fiscal é estimativa a partir do declarado.</p></div>
   </section>
   <section class="view" id="v-parceiros">
@@ -666,7 +674,7 @@ function rRf(){const v=$('#lbRf');if(!v||v.style.display==='none')return;
    const out=$('#rfOut');out.innerHTML='<p class="muted">Consultando o painel da Receita…</p>';$('#rfGo').disabled=true;
    try{const r=await PBI.consulta(f,g,80);const kp=r.kpi;const nome={emp:'Empresa',ben:'Benefício',cnae:'CNAE',ramo:'Ramo de atividade',uf:'UF',ano:'Ano',mun:'Município'}[g];
     out.innerHTML=`<div class="cards" style="margin:8px 0"><div class="card"><small class="muted">Empresas declarantes</small><h3>${kp[0].toLocaleString('pt-BR')}</h3></div><div class="card"><small class="muted">Declarações</small><h3>${kp[1].toLocaleString('pt-BR')}</h3></div><div class="card"><small class="muted">Valor dos benefícios</small><h3>${brl0(kp[2])}</h3></div></div>
-    <div style="overflow:auto"><table class="tbl" id="rfTb"><thead><tr><th>${nome}</th><th class="num">Declarantes</th><th class="num">Valor (R$)</th></tr></thead><tbody>${r.linhas.map(x=>{const m=g==='emp'&&String(x[0]).match(/(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})/);return `<tr${m?` class="cl" data-c="${m[1].replace(/\D/g,'')}" data-n="${esc(String(x[0]).split(' - ')[0])}"`:''}><td>${esc(String(x[0]))}</td><td class="num">${x[1].toLocaleString('pt-BR')}</td><td class="num">${nf(x[2])}</td></tr>`}).join('')||'<tr><td colspan="3" class="muted">Nenhum resultado com esses filtros.</td></tr>'}</tbody>${r.linhas.length?`<tfoot><tr class="tot"><td>Total das ${r.linhas.length} linha(s) mostradas</td><td class="num">${g==='emp'?r.linhas.reduce((s,x)=>s+x[1],0).toLocaleString('pt-BR'):'—'}</td><td class="num">${nf(r.linhas.reduce((s,x)=>s+x[2],0))}</td></tr></tfoot>`:''}</table></div>`}
+    <div style="overflow:auto"><table class="tbl keep" id="rfTb"><thead><tr><th>${nome}</th><th class="num">Declarantes</th><th class="num">Valor (R$)</th></tr></thead><tbody>${r.linhas.map(x=>{const m=g==='emp'&&String(x[0]).match(/(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})/);return `<tr${m?` class="cl" data-c="${m[1].replace(/\D/g,'')}" data-n="${esc(String(x[0]).split(' - ')[0])}"`:''}><td>${esc(String(x[0]))}</td><td class="num">${x[1].toLocaleString('pt-BR')}</td><td class="num">${nf(x[2])}</td></tr>`}).join('')||'<tr><td colspan="3" class="muted">Nenhum resultado com esses filtros.</td></tr>'}</tbody>${r.linhas.length?`<tfoot><tr class="tot"><td>Total das ${r.linhas.length} linha(s) mostradas</td><td class="num">${g==='emp'?r.linhas.reduce((s,x)=>s+x[1],0).toLocaleString('pt-BR'):'—'}</td><td class="num">${nf(r.linhas.reduce((s,x)=>s+x[2],0))}</td></tr></tfoot>`:''}</table></div>`}
    catch(err){out.innerHTML='<p style="color:#c0392b">Não consegui consultar agora: '+esc(err.message)+'. Confira a internet e tente de novo.</p>'}$('#rfGo').disabled=false};
   $('#rfGo').onclick=run;$('#rfPr').onclick=()=>imprimir('Benefícios fiscais · Receita (DIRBI)',$('#rfOut').innerHTML);['rcnae','rramo','rben'].forEach(k=>MS[k].addEventListener('msgo',run));$('#rfBox').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&!ev.target.classList.contains('msi'))run()});
   $('#rfOut').addEventListener('click',ev=>{const tr=ev.target.closest('tr[data-c]');if(tr)abrirConsultaEmpresa(tr.dataset.c,tr.dataset.n)})}}
@@ -675,7 +683,7 @@ $('#lbMode')&&($('#lbMode').onclick=ev=>{const b=ev.target.closest('button[data-
 function dirbiTbl(l){if(!l||!l.length)return '<p class="small muted">Nenhum benefício declarado por este CNPJ no painel da Receita (DIRBI, 2024 em diante).</p>';
  const anos=[...new Set(l.map(x=>x[0]))].sort(),ben=[...new Set(l.map(x=>x[1]))];const M={};l.forEach(x=>{(M[x[1]]=M[x[1]]||{})[x[0]]=(M[x[1]][x[0]]||0)+x[2]});
  const tA={};anos.forEach(a=>tA[a]=ben.reduce((s,b)=>s+((M[b]||{})[a]||0),0));
- return `<div style="overflow:auto"><table class="tbl"><thead><tr><th>Benefício</th>${anos.map(a=>`<th class="num">${a||'Total'}</th>`).join('')}<th class="num">Total (R$)</th></tr></thead><tbody>${ben.map(b=>`<tr><td>${esc(b)}</td>${anos.map(a=>`<td class="num">${M[b][a]?nf(M[b][a]):'—'}</td>`).join('')}<td class="num"><b>${nf(anos.reduce((s,a)=>s+(M[b][a]||0),0))}</b></td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td>Total</td>${anos.map(a=>`<td class="num">${nf(tA[a])}</td>`).join('')}<td class="num">${nf(anos.reduce((s,a)=>s+tA[a],0))}</td></tr></tfoot></table></div>`}
+ return `<div style="overflow:auto"><table class="tbl keep"><thead><tr><th>Benefício</th>${anos.map(a=>`<th class="num">${a||'Total'}</th>`).join('')}<th class="num">Total (R$)</th></tr></thead><tbody>${ben.map(b=>`<tr><td>${esc(b)}</td>${anos.map(a=>`<td class="num">${M[b][a]?nf(M[b][a]):'—'}</td>`).join('')}<td class="num"><b>${nf(anos.reduce((s,a)=>s+(M[b][a]||0),0))}</b></td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td>Total</td>${anos.map(a=>`<td class="num">${nf(tA[a])}</td>`).join('')}<td class="num">${nf(anos.reduce((s,a)=>s+tA[a],0))}</td></tr></tfoot></table></div>`}
 function rfTbl(b){if(!b)return '<p class="small muted">Ainda não consultado. A consulta usa o painel público da Receita (DIRBI, 2024 em diante).</p>';const d=new Date(b.em).toLocaleDateString('pt-BR');
  const l=(b.l||[]).map(x=>x.length===2?[0,x[0],x[1],0]:x);return `<p class="small muted">Consultado em ${d}.</p>`+dirbiTbl(l)}
 function rfCard(e){return `<section class="cd w"><div class="sec">Benefícios fiscais declarados · Receita (DIRBI)</div><div id="eRfOut">${rfTbl(e.benefRF)}</div><div style="margin-top:8px"><button class="btn" id="eRfBtn">${e.benefRF?'Atualizar':'Consultar'} na Receita</button></div></section>`}
