@@ -189,6 +189,27 @@ iframe.pv{width:100%;height:68vh;border:1px solid var(--ln);border-radius:10px;b
 .tbl.keep td:empty{display:table-cell}
 .fline,.fline.r{grid-template-columns:1fr 1fr}.fline>:first-child,.fline>.ms{grid-column:1/-1}.fline .ib{width:100%}
 .fline2{grid-template-columns:1fr}}
+@media(max-width:700px){
+#tabs [data-v=ldb]::before{content:"\1F50D"}
+#lbMode{display:flex;gap:6px;width:100%}#lbMode button{flex:1;min-height:44px;font-size:13px;margin:0!important;padding:6px 8px;line-height:1.2}
+.fline,.fline.r{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.fline>*{grid-column:span 6;min-width:0}
+#lbA,#lbU,#rfAno,#rfUf{grid-column:span 3}
+#lbGo,#lbPr,#lbClr{grid-column:span 2}#rfGo,#rfPr{grid-column:span 3}
+.fline input,.fline select{font-size:15px;min-height:42px;height:42px}
+.ms .msi{font-size:15px;min-height:34px;height:34px;padding:2px 4px}.ms{min-height:42px}
+#lbLdb .card>p.small,#rfBox>p.small{display:none}
+#tabs button{font-size:9px}
+}
+@media(max-width:700px){
+#lbMode button{white-space:normal}
+.fline input[type=checkbox]{min-height:0;height:auto;width:18px}
+#tLb td[data-l]::before{content:attr(data-l) ": ";color:#7a8b9a;font-size:12px}
+#tLb td.num{text-align:left!important}
+#tLb tfoot,#tLb tfoot tr,#tLb tfoot td{display:block;text-align:left!important}
+#tLb tfoot td{padding:8px 12px}
+#tabs [data-v=config]{font-size:8px}
+}
 </style>
 <style>
 /* ===== Deck ===== */
@@ -281,7 +302,7 @@ iframe.pv{width:100%;height:68vh;border:1px solid var(--ln);border-radius:10px;b
     <button data-act="avulsa" class="t" style="font-weight:700">▶ Apresentação avulsa</button>
     <button data-v="painel" class="on">Painel</button>
     <button data-v="empresas">Empresas</button>
-    <button data-v="ldb">Consulta MCTI</button>
+    <button data-v="ldb">Consultas</button>
     <button data-v="docs">Documentos</button>
     <button data-v="parceiros">Parceiros</button>
     <button data-v="checklist">Checklist</button>
@@ -303,7 +324,7 @@ iframe.pv{width:100%;height:68vh;border:1px solid var(--ln);border-radius:10px;b
     <div style="overflow:auto"><table class="tbl" id="tDoc"></table></div>
   </section>
   <section class="view" id="v-ldb">
-    <div class="bar"><h2>Central de consultas</h2><div id="lbMode" class="chips"><button class="btn p" data-m="ldb">Empresas · Lei do Bem MCTI</button><button class="btn" data-m="rf" style="margin-left:6px">Benefícios fiscais · Receita</button></div></div>
+    <div class="bar"><h2>Central de consultas</h2><div id="lbMode" class="chips"><button class="btn p" data-m="ldb">Empresas · Lei do Bem</button><button class="btn" data-m="rf" style="margin-left:6px">Benefícios · Receita</button></div></div>
     <div id="lbRf" style="display:none"><div class="card" id="rfBox"><div class="fline r">
       <div><input id="rfEmp" placeholder="Empresa: nome ou CNPJ"><label class="small" style="display:block;margin-top:4px"><input type="checkbox" id="rfRaiz" style="width:auto"> incluir filiais (mesma raiz)</label></div>
       <div id="rfCnae"></div><div id="rfRamo"></div><div id="rfBen"></div><input id="rfMun" placeholder="Município">
@@ -317,7 +338,7 @@ iframe.pv{width:100%;height:68vh;border:1px solid var(--ln);border-radius:10px;b
       <select id="lbA"></select><select id="lbU"></select><button class="btn p ib" id="lbGo" title="Consultar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="btn ib" id="lbPr" title="Imprimir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/></svg></button><button class="btn" id="lbClr" style="height:42px">Limpar</button></div>
       <p class="small muted" style="margin:8px 0 0">Lista das empresas que declararam a Lei do Bem ao MCTI (2014 a 2024). CNAE, ramo, cidade e benefício vêm do painel da Receita e só existem para quem declarou benefícios a ela. Clique numa empresa para abrir a ficha completa.</p></div>
     <p class="small muted" id="lbRes" style="margin:8px 0"></p>
-    <div style="overflow:auto"><table class="tbl keep" id="tLb"></table></div>
+    <div style="overflow:auto"><table class="tbl" id="tLb"></table></div>
     <div class="card" id="lbRegCard" style="margin-top:14px"><h3>Por região (Brasil, todas as empresas)</h3><div style="overflow:auto"><table class="tbl keep" id="tLbR"></table></div></div>
     <p class="small muted" style="margin-top:10px">Fonte: relação das empresas participantes e distribuição geral, MCTI (anos-base 2014 a 2024). A lista mostra quem declarou, sem valores por empresa. Valores em R$ milhões; a renúncia fiscal é estimativa a partir do declarado.</p></div>
   </section>
@@ -660,7 +681,7 @@ async function rLdb(){const v=document.getElementById('v-ldb');if(!v||!v.classLi
  $('#lbRes').textContent=L.length.toLocaleString('pt-BR')+' empresa(s)'+(L.length>150?' · mostrando as 150 primeiras':'')+(need?' · filtros da Receita aplicados (só entram empresas que declararam benefícios à Receita)':'');
  const yrs=m=>{const l=[];for(let i=0;i<=A1-A0;i++)if((m>>i)&1)l.push(A0+i);return l};
  const pag=L.slice(0,150),somaQ=L.reduce((s,r)=>s+r[4],0);
- const draw=()=>{$('#tLb').innerHTML='<thead><tr><th>Razão social</th><th>CNPJ</th><th>UF</th><th>Cidade</th><th>CNAE principal</th><th>Anos declarados</th><th class="num">Qtd</th></tr></thead><tbody>'+(pag.map(r=>{const y=yrs(r[3]),e=ENR[r[0]];return `<tr class="cl" data-c="${r[0]}" data-n="${esc(r[1])}"><td><b>${esc(r[1])}</b></td><td style="white-space:nowrap">${fCNPJ(r[0])}</td><td>${r[2]}</td><td>${e===undefined?'…':e?esc(e.mun):'—'}</td><td class="small">${e===undefined?'…':e&&e.cnae?esc(e.cnae.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')+' · '+e.cnaeN):'—'}</td><td class="small">${y.join(' · ')}</td><td class="num">${r[4]}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Nenhuma empresa encontrada.</td></tr>')+'</tbody>'+(L.length?`<tfoot><tr class="tot"><td colspan="6">Total · ${L.length.toLocaleString('pt-BR')} empresa(s) (soma da coluna Qtd)</td><td class="num">${somaQ}</td></tr></tfoot>`:'')};
+ const draw=()=>{$('#tLb').innerHTML='<thead><tr><th>Razão social</th><th>CNPJ</th><th>UF</th><th>Cidade</th><th>CNAE principal</th><th>Anos declarados</th><th class="num">Qtd</th></tr></thead><tbody>'+(pag.map(r=>{const y=yrs(r[3]),e=ENR[r[0]];return `<tr class="cl" data-c="${r[0]}" data-n="${esc(r[1])}"><td><b>${esc(r[1])}</b></td><td data-l="CNPJ" style="white-space:nowrap">${fCNPJ(r[0])}</td><td data-l="UF">${r[2]}</td><td data-l="Cidade">${e===undefined?'…':e?esc(e.mun):'—'}</td><td class="small" data-l="CNAE">${e===undefined?'…':e&&e.cnae?esc(e.cnae.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')+' · '+e.cnaeN):'—'}</td><td class="small" data-l="Anos">${y.join(' · ')}</td><td class="num" data-l="Qtd">${r[4]}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Nenhuma empresa encontrada.</td></tr>')+'</tbody>'+(L.length?`<tfoot><tr class="tot"><td colspan="6">Total · ${L.length.toLocaleString('pt-BR')} empresa(s) (soma da coluna Qtd)</td><td class="num">${somaQ}</td></tr></tfoot>`:'')};
  draw();
  const falta=pag.map(r=>r[0]).filter(k=>!(k in ENR));
  if(falta.length){try{const o=await PBI.enrich(falta);falta.forEach(k=>{ENR[k]=o[k]||null})}catch(e){falta.forEach(k=>{ENR[k]=null})}if(tok===lbTok)draw()}
